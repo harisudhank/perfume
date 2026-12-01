@@ -10,6 +10,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-logo">
+        <img src="assets/images/logo.png" alt="The House of Ethnics Logo">
+      </div>
+    </div>
+    <p class="preloader-text">SCENT HAVEN</p>
+  </div>
+
   <main class="hero">
     <!-- Top Glassmorphic Navbar -->
     <header class="navbar-wrapper">
@@ -42,8 +53,7 @@
             EVERY DROP
           </h1>
           <p class="hero-subtitle">
-            Experience Scent Haven: Crafted for<br>
-            the Modern Soul.
+            Experience Scent Haven, where rare botanicals and warm amber notes are hand-poured in small batches&mdash;crafted to leave an unforgettable signature on the modern soul.
           </p>
         </div>
 
@@ -53,8 +63,7 @@
             LUXURY NOTES
           </h2>
           <p class="hero-subtitle">
-            Pure Botanical Essences Blended<br>
-            to Perfection.
+            Pure botanical essences, aged sandalwood, and hand-harvested jasmine blossoms blended to perfection&mdash;capturing quiet sophistication in every luminous drop.
           </p>
         </div>
 
@@ -64,8 +73,7 @@
             ARTISAN SCENT
           </h2>
           <p class="hero-subtitle">
-            Awaken Your Senses with Every<br>
-            Lingering Note.
+            Awaken your senses with every lingering note. From sunlit citrus top notes to deep, velvety oud undertones, each extrait de parfum tells a story of timeless grace.
           </p>
         </div>
 
@@ -75,14 +83,46 @@
             RADIANCE
           </h2>
           <p class="hero-subtitle">
-            Timeless Fragrances Inspired by<br>
-            Nature’s Finest.
+            Timeless fragrances inspired by nature&rsquo;s finest blooms and warm golden resins&mdash;thoughtfully composed for effortless elegance from morning light to evening glow.
           </p>
         </div>
       </div>
 
       <div class="hero-actions">
         <a href="#collection" class="btn-primary">Discover the Fragrances</a>
+      </div>
+
+      <div class="hero-highlights">
+        <div class="highlight-item">
+          <svg class="highlight-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <span>Premium<br>Craftsmanship</span>
+        </div>
+
+        <span class="highlight-divider" aria-hidden="true"></span>
+
+        <div class="highlight-item">
+          <svg class="highlight-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12l4 6-10 13L2 9Z"/>
+            <path d="M11 3 8 9l4 13 4-13-3-6"/>
+            <path d="M2 9h20"/>
+          </svg>
+          <span>Long-Lasting<br>Fragrance</span>
+        </div>
+
+        <span class="highlight-divider" aria-hidden="true"></span>
+
+        <div class="highlight-item">
+          <svg class="highlight-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+          <span>A Perfect<br>Gift Choice</span>
+        </div>
       </div>
     </section>
   </main>
@@ -285,6 +325,7 @@
 
     <footer class="site-footer">
       <p class="footer-copy">&copy; 2026 The House of Ethnics &mdash; Scent Haven. All Rights Reserved.</p>
+      <p class="footer-credit">Developed by <a href="https://trioinfo.in" target="_blank" rel="noopener noreferrer">trioinfo.in</a></p>
       <div class="footer-links">
         <a href="#contact" class="footer-social" aria-label="Instagram">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -306,6 +347,16 @@
 
   <script>
     (function () {
+      const preloader = document.getElementById('preloader');
+      const hidePreloader = () => {
+        if (!preloader || preloader.classList.contains('is-hidden')) return;
+        preloader.classList.add('is-hidden');
+      };
+      window.addEventListener('load', () => {
+        setTimeout(hidePreloader, 550);
+      });
+      setTimeout(hidePreloader, 2800);
+
       const navbar = document.querySelector('.navbar-wrapper');
       if (!navbar) return;
       const getScrollY = () =>
